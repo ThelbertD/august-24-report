@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="What was built for MadeEA OS on 24 and 25 August: five message channels connected, every integration made per-person, the calendar made writable, and a screenshot tracker that had quietly stopped watching."><title>MadeEA OS · 24 August</title>
+<style>
+  :root{
+    --paper:#f5f6f9;
+    --card:#ffffff;
+    --ink:#1a1926;
+    --ink-2:#4a4a5e;
+    --ink-3:#7b7b90;
+    --rule:#dfe1e9;
+    --rule-2:#c9ccd8;
+    --accent:#4c3f8f;
+    --accent-soft:#ece9f7;
+    --ok:#1f6f60;
+    --ok-soft:#e2f0ec;
+    --warn:#96620a;
+    --warn-soft:#f8eeda;
+    --stop:#a5304a;
+    --stop-soft:#fae7ea;
+    --shadow:0 1px 2px rgba(26,25,38,.05), 0 8px 24px -16px rgba(26,25,38,.35);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:system-ui,"Segoe UI",Roboto,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#141420;
+      --card:#1c1c2b;
+      --ink:#eceaf4;
+      --ink-2:#b0aec4;
+      --ink-3:#807e97;
+      --rule:#2b2b3d;
+      --rule-2:#3b3b52;
+      --accent:#a99bf0;
+      --accent-soft:#282442;
+      --ok:#63c3ac;
+      --ok-soft:#182f2b;
+      --warn:#e0aa53;
+      --warn-soft:#332916;
+      --stop:#ef8098;
+      --stop-soft:#331d25;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#141420;
+    --card:#1c1c2b;
+    --ink:#eceaf4;
+    --ink-2:#b0aec4;
+    --ink-3:#807e97;
+    --rule:#2b2b3d;
+    --rule-2:#3b3b52;
+    --accent:#a99bf0;
+    --accent-soft:#282442;
+    --ok:#63c3ac;
+    --ok-soft:#182f2b;
+    --warn:#e0aa53;
+    --warn-soft:#332916;
+    --stop:#ef8098;
+    --stop-soft:#331d25;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    margin:0;
+    padding:0 20px 96px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto}
+
+  /* ---- masthead ---- */
+  header{
+    padding:56px 0 28px;
+    border-bottom:2px solid var(--ink);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .kicker{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+  }
+  .kicker .dot{color:var(--ink-3)}
+  h1{
+    font-family:var(--serif);
+    font-size:clamp(30px,5.2vw,46px);
+    line-height:1.1;
+    letter-spacing:-.015em;
+    font-weight:600;
+    margin:0;
+    text-wrap:balance;
+  }
+  .standfirst{
+    font-family:var(--serif);
+    font-size:clamp(17px,2.2vw,20px);
+    line-height:1.5;
+    color:var(--ink-2);
+    max-width:62ch;
+    margin:0;
+  }
+
+  /* ---- stat band ---- */
+  .band{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    border-top:none;
+    margin-bottom:8px;
+  }
+  .stat{background:var(--card);padding:18px 18px 16px;display:flex;flex-direction:column;gap:3px}
+  .stat b{
+    font-family:var(--serif);
+    font-size:30px;
+    font-weight:600;
+    line-height:1;
+    letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+  }
+  .stat span{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+  }
+  .stat.hold b{color:var(--warn)}
+  .stat.open b{color:var(--stop)}
+
+  /* ---- sections ---- */
+  section{padding-top:46px}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+    display:block;
+    margin-bottom:8px;
+  }
+  h2{
+    font-family:var(--serif);
+    font-size:clamp(23px,3vw,30px);
+    font-weight:600;
+    letter-spacing:-.012em;
+    line-height:1.2;
+    margin:0 0 10px;
+    text-wrap:balance;
+  }
+  .lede{color:var(--ink-2);max-width:66ch;margin:0 0 22px}
+  h3{
+    font-family:var(--sans);
+    font-size:16px;
+    font-weight:650;
+    margin:0;
+    letter-spacing:-.005em;
+  }
+
+  /* ---- workflow cards ---- */
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+  .flow{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    box-shadow:var(--shadow);
+    padding:20px 20px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .flow .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .meta{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-3);
+    letter-spacing:.04em;
+    white-space:nowrap;
+  }
+  .flow p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+  .chain{
+    font-family:var(--mono);
+    font-size:11.5px;
+    line-height:1.9;
+    color:var(--ink-2);
+    background:var(--accent-soft);
+    border-radius:3px;
+    padding:10px 12px;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+  .chain i{font-style:normal;color:var(--accent);font-weight:600}
+  .flow ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+  .flow li{font-size:14.5px;color:var(--ink-2)}
+  .flow li b{color:var(--ink);font-weight:600}
+
+  /* ---- tables ---- */
+  .tw{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:var(--card);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
+  th{
+    text-align:left;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+    font-weight:500;
+    padding:11px 16px;
+    border-bottom:1px solid var(--rule-2);
+    white-space:nowrap;
+  }
+  td{padding:12px 16px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+  tr:last-child td{border-bottom:none}
+  td strong{color:var(--ink);font-weight:600}
+  .sub{display:block;font-size:13px;color:var(--ink-3);margin-top:2px;line-height:1.45}
+  td.who{font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-3);white-space:nowrap}
+
+  .pill{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    padding:3px 8px;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+  .ok{background:var(--ok-soft);color:var(--ok)}
+  .warn{background:var(--warn-soft);color:var(--warn)}
+  .stop{background:var(--stop-soft);color:var(--stop)}
+
+  /* ---- checks ---- */
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 22px}
+  .check{display:flex;gap:10px;align-items:flex-start}
+  .tick{color:var(--ok);font-size:14px;line-height:1.55;flex:none}
+  .check b{display:block;font-size:14.5px;font-weight:600}
+  .check span.d{display:block;font-size:13px;color:var(--ink-3);line-height:1.45}
+
+  /* ---- ordered next list ---- */
+  ol.next{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  ol.next li{
+    counter-increment:s;
+    display:flex;
+    gap:14px;
+    padding:13px 0;
+    border-bottom:1px solid var(--rule);
+    align-items:baseline;
+  }
+  ol.next li:last-child{border-bottom:none}
+  ol.next li::before{
+    content:counter(s);
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent);
+    flex:none;
+    width:16px;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.next b{font-weight:600}
+  ol.next .d{display:block;color:var(--ink-3);font-size:13.5px;line-height:1.5}
+
+  /* ---- flag note ---- */
+  .note{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-left:3px solid var(--warn);
+    border-radius:0 4px 4px 0;
+    padding:20px 22px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .note p{margin:0;color:var(--ink-2);max-width:70ch}
+  .note strong{color:var(--ink)}
+
+  code{
+    font-family:var(--mono);
+    font-size:.88em;
+    background:var(--accent-soft);
+    color:var(--accent);
+    padding:1px 5px;
+    border-radius:3px;
+  }
+
+  footer{
+    margin-top:56px;
+    padding-top:20px;
+    border-top:1px solid var(--rule);
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    color:var(--ink-3);
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 18px;
+  }
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* ---- part dividers (merged report) ---- */
+  .part{
+    margin-top:78px;
+    padding:26px 0 24px;
+    border-top:2px solid var(--ink);
+    border-bottom:2px solid var(--ink);
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .part .pnum{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  .part h2{
+    font-family:var(--serif);
+    font-size:clamp(26px,4vw,38px);
+    line-height:1.12;
+    letter-spacing:-.015em;
+    margin:0;
+  }
+  .part p{
+    font-family:var(--serif);
+    font-size:clamp(16px,2vw,18.5px);
+    line-height:1.5;
+    color:var(--ink-2);
+    max-width:64ch;
+    margin:0;
+  }
+  .part + .band{margin-top:0}
+  .part + section{padding-top:38px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="kicker">
+    <span>Work report</span><span class="dot">·</span>
+    <span>MadeEA Executive OS</span><span class="dot">·</span>
+    <span>24 &amp; 25 August</span>
+  </div>
+  <h1>Five channels connected, every connection made personal, and a tracker that had quietly stopped watching.</h1>
+  <p class="standfirst">
+    The Integrations page went from one working mailbox to six providers, and then the model
+    underneath it was rebuilt so a connection belongs to the person who authorised it rather than
+    to the workspace. The calendar became something you can book from. Six defects were found by
+    reading code that nobody had reported as broken, and the worst of them was in the time
+    tracker: a single failed upload ended screenshots for the rest of the shift, silently, while
+    the screen still said it was capturing.
+  </p>
+</header>
+
+<div class="band">
+  <div class="stat"><b>5</b><span>Channels connected</span></div>
+  <div class="stat"><b>17</b><span>New server functions</span></div>
+  <div class="stat"><b>7</b><span>Database migrations</span></div>
+  <div class="stat"><b>6</b><span>Bugs found while reading</span></div>
+</div>
+
+<section>
+  <span class="eyebrow">The channels</span>
+  <h2>Everything a client can reach you on, in one inbox</h2>
+  <p class="lede">
+    Gmail and Slack were already working. Five more were listed as “coming later”, which was true
+    of three of them and a placeholder for two. Each one below reads its messages into the same
+    inbox and replies from the same box.
+  </p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Channel</th><th>What it does now</th><th>What it needed</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Outlook</b></td>
+        <td>Reads the inbox, replies in the original thread, sends new mail</td>
+        <td><span class="pill ok">built</span><span class="sub">The mailbox does not have to match your MadeEA login, unlike Google</span></td>
+      </tr>
+      <tr>
+        <td><b>Teams</b></td>
+        <td>One-to-one and group chats, answered from the reading pane</td>
+        <td><span class="pill ok">built</span><span class="sub">No second sign-in: it rides on the same Microsoft consent as Outlook</span></td>
+      </tr>
+      <tr>
+        <td><b>Discord</b></td>
+        <td>Server channels in, replies back out</td>
+        <td><span class="pill ok">built</span><span class="sub">Same shape as Slack, down to the read-versus-post asymmetry</span></td>
+      </tr>
+      <tr>
+        <td><b>Instagram</b></td>
+        <td>DMs sync and are answerable</td>
+        <td><span class="pill warn">needs Meta review</span><span class="sub">Code is done; Advanced Access is Meta's to grant, not ours</span></td>
+      </tr>
+      <tr>
+        <td><b>WhatsApp</b></td>
+        <td>Receives by webhook, replies inside the 24-hour window</td>
+        <td><span class="pill warn">needs Meta review</span><span class="sub">There is no sync and there cannot be: Meta keeps no history to fetch</span></td>
+      </tr>
+      <tr>
+        <td><b>LinkedIn</b></td>
+        <td>Nothing, and it says so</td>
+        <td><span class="pill stop">no API exists</span><span class="sub">Messaging needs Partner Program access, invite-only and routinely refused</span></td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="note" style="margin-top:24px">
+    <p>
+      <strong>Two of these are not engineering problems.</strong> Instagram and WhatsApp are
+      finished in code and blocked on Meta approving a business, which takes days and cannot be
+      hurried from this side. LinkedIn is the one that will not arrive at all: its card now says
+      so plainly rather than implying a queue it is not in.
+    </p>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">The model underneath</span>
+  <h2>A connection belongs to the person who authorised it</h2>
+  <p class="lede">
+    Slack, Discord and Meta were first built the ordinary way: one connection per workspace,
+    configured by pasting a bot token into a dashboard. That is the shape where the second
+    colleague to press Connect overwrites the first, and everyone sends through whichever account
+    happened to be attached last. It was rebuilt.
+  </p>
+
+  <div class="two">
+    <div class="flow">
+      <div class="top"><h3>What identifies a connection</h3><span class="meta">four columns, not two</span></div>
+      <div class="chain">workspace <i>→</i> person <i>→</i> provider <i>→</i> account</div>
+      <ul>
+        <li><b>Three are not enough.</b> One EA may hold two Slack accounts while covering two clients, and two EAs may hold the same one. Both are ordinary; both break a three-column key.</li>
+        <li><b>John and Sarah both connect Google.</b> John gets john@…, Sarah gets sarah@…, and neither can see the other's. That is the property the whole rebuild exists for.</li>
+        <li><b>The client ID was never the limit.</b> It is MadeEA's identity with the provider, registered once. Every member signs in through it and receives their own token.</li>
+      </ul>
+    </div>
+
+    <div class="flow">
+      <div class="top"><h3>What connecting looks like</h3><span class="meta">no pasted keys</span></div>
+      <div class="chain">Connect <i>→</i> provider's own login <i>→</i> popup closes <i>→</i> card names the account</div>
+      <ul>
+        <li><b>A login, not an API key.</b> The person authorising owns the account, the token arrives over TLS instead of through a chat window, and revoking is a click on their side rather than a deploy on ours.</li>
+        <li><b>The card says which account.</b> A pasted secret can never tell you whose Slack it is; a sign-in can, so the card names it.</li>
+        <li><b>Tokens are encrypted at rest.</b> AES-256-GCM, key held only in a server environment variable, so a database dump is not a set of working credentials.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>Proving the isolation rather than asserting it</h3>
+    <p>
+      The separation between one person's tokens and another's is enforced by database policies,
+      not by application code. A test that mocked the database would pass while production leaked,
+      because the thing under test would be the mock. So the check applies every migration to a
+      real Postgres, builds the scenario — John and Sarah in one workspace, Mike in another, all
+      three on Google — and queries as each person with the role and claims the real system uses.
+    </p>
+    <div class="checks">
+      <div class="check"><span class="tick">✓</span><div>
+        <b>John sees only his own connection</b><span class="d">Sarah's and Mike's are invisible, not merely filtered</span></div></div>
+      <div class="check"><span class="tick">✓</span><div>
+        <b>Knowing an id is not access</b><span class="d">Fetching a colleague's integration by its id returns nothing</span></div></div>
+      <div class="check"><span class="tick">✓</span><div>
+        <b>Deleting somebody else's deletes nothing</b><span class="d">The row is still there afterwards; her own delete works</span></div></div>
+      <div class="check"><span class="tick">✓</span><div>
+        <b>Token columns are unreachable</b><span class="d">The browser's role is not granted them at all, so the query is refused</span></div></div>
+      <div class="check"><span class="tick">✓</span><div>
+        <b>Two members, one provider, one workspace</b><span class="d">Both connections coexist, which the old design made impossible</span></div></div>
+      <div class="check"><span class="tick">✓</span><div>
+        <b>Logs are personal too</b><span class="d">A failed connection is a fact about a person, not a team notice</span></div></div>
+    </div>
+    <p style="margin-top:18px">
+      <strong>The first version of that harness reported everybody could read everything.</strong>
+      Not a leak — a broken test. Setting the database role lasts one transaction, and each
+      statement outside one is its own, so the role reverted before the query ran and the policies
+      were bypassed. A harness that disables the thing it tests is worse than no harness, so it
+      was fixed before the result was believed.
+    </p>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">The calendar</span>
+  <h2>From a list you could read to a day you can book</h2>
+  <p class="lede">
+    The Google connection already carried calendar access and the sync already ran, so the events
+    were reachable and nothing displayed them. The calendar now has the arrangement everybody
+    already knows — day, week, month, year, schedule — and, more importantly, it writes.
+  </p>
+
+  <div class="tw"><table>
+    <thead><tr><th>What changed</th><th>Why it mattered</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Every time was wrong, by eight hours</b></td>
+        <td>Google showed a meeting at 8pm Manila; the app showed 5am. The stored instant was always right — what was missing was a frame of reference, so rendering silently meant “whatever zone this laptop is set to”. Anything near midnight sat on the wrong day entirely.</td>
+      </tr>
+      <tr>
+        <td><b>The calendar became writable</b></td>
+        <td>The permission held was read-only, so nothing in the product could book anything. It now asks for the narrowest grant that allows booking, and refuses with “reconnect and allow calendar changes” rather than a raw error from Google.</td>
+      </tr>
+      <tr>
+        <td><b>Plan the Calendar produces blocks, not prose</b></td>
+        <td>It described a better day and left you to type all of it into Google by hand, which is most of the work it claimed to save. Each block now has an Add button, and Add all books them one after another rather than in parallel — six concurrent inserts is how you get rate-limited into a half-booked day.</td>
+      </tr>
+      <tr>
+        <td><b>A stray click stopped destroying the plan</b></td>
+        <td>Clicking beside the dialog closed it and discarded everything typed, with no warning and no undo.</td>
+      </tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <span class="eyebrow">The screens people actually use</span>
+  <h2>Less on each page, and the parts that were invisible made visible</h2>
+
+  <div class="two">
+    <div class="flow">
+      <div class="top"><h3>Shorter by default</h3><span class="meta">inbox · dashboard · EOD</span></div>
+      <ul>
+        <li><b>The inbox opens at four conversations.</b> It opened at eighty-nine, of which eighty were build notifications, so the page presented itself as a wall of alerts with your actual mail somewhere inside it.</li>
+        <li><b>The dashboard's two lists stop at four.</b> Both already carried “View all” and “Open Calendar” in their headers and neither was honouring it.</li>
+        <li><b>EOD reports collapse.</b> One imported report filled a screen and a half, three times over. Two items per section now, with a count of what is behind the button.</li>
+        <li><b>Every count is stated.</b> “See more · 85 more conversations”, because a truncated list that does not say so claims to be the whole thing.</li>
+      </ul>
+    </div>
+
+    <div class="flow">
+      <div class="top"><h3>Two controls that looked dead</h3><span class="meta">and were not</span></div>
+      <div class="chain">notification bell <i>·</i> global search</div>
+      <ul>
+        <li><b>The bell was never unclickable.</b> It opened, rendered its panel, and the panel was then cropped to nothing: the header row scrolls sideways, and an absolutely positioned child of a scrolling container is clipped to it. That container is the height of one button.</li>
+        <li><b>Global search had the identical fault.</b> Typing found matches and displayed none of them, which reads as “search is broken”.</li>
+        <li><b>Both now render outside the header</b>, positioned from the button's measured place on screen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">The time tracker</span>
+  <h2>A screenshot every ten minutes, which is what it had stopped doing</h2>
+  <p class="lede">
+    The interval was already set to ten minutes. The problem was that capture kept stopping, and
+    stopping silently: the panel still said “capturing”, the counter simply stopped moving, and the
+    gap in the record reads as idleness rather than as a fault.
+  </p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Fault</th><th>What it did to a shift</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>One failure ended the day</b></td>
+        <td>Each screenshot scheduled the next one only after finishing. Anything that threw inside a capture — an upload timing out, storage returning an error, a dropped connection — skipped that scheduling, and no screenshot was taken again for the rest of the shift.</td>
+      </tr>
+      <tr>
+        <td><b>A sleeping laptop lost its place</b></td>
+        <td>A ten-minute timer on a machine that suspends fires late by however long it slept, and the chain drifted further every cycle.</td>
+      </tr>
+      <tr>
+        <td><b>Background tabs are throttled</b></td>
+        <td>Browsers slow timers in hidden tabs, which is exactly where this runs: nobody watches the tracker while they work.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="part">
+    <h3>What it does instead</h3>
+    <p>
+      A deadline and a fifteen-second heartbeat. What is checked is the clock rather than the
+      timer, so a throttled or suspended tab is seconds late instead of an interval late, and
+      returning to the tab checks immediately. The next deadline is set <em>before</em> each
+      capture is attempted, which is the line that turns a failed screenshot into one missing
+      frame rather than every remaining one.
+    </p>
+    <div class="checks">
+      <div class="check"><span class="tick">✓</span><div>
+        <b>Ten minutes averages ten minutes</b><span class="d">Checked over 20,000 draws — this arithmetic was wrong in production once, capturing every five</span></div></div>
+      <div class="check"><span class="tick">✓</span><div>
+        <b>No interval outside eight to twelve</b><span class="d">Randomised so captures cannot be timed, bounded so a gap never looks like a fault</span></div></div>
+      <div class="check"><span class="tick">✓</span><div>
+        <b>A failed capture still schedules the next</b><span class="d">Reported, then forgotten; the rhythm continues</span></div></div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:24px">
+    <p>
+      <strong>Two more things found in the same file.</strong> The “screenshots enabled” setting was
+      declared and read by nothing — an admin turning it off got a switch that moved and changed
+      nothing, while capture kept running and uploading. And because browsers require a deliberate
+      click to share a screen, capture cannot resume after a refresh: a shift could run seven hours
+      with one screenshot at the start and look like avoidance. The clock in the header now shows
+      <em>No screenshots</em> whenever a shift is running and nothing is being captured.
+    </p>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Found while reading</span>
+  <h2>Six defects nobody had reported</h2>
+  <p class="lede">
+    None of these came from a bug report. They were found while working on something adjacent,
+    which is the usual way: each one had been failing quietly for a while.
+  </p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Where</th><th>What was wrong</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Inbox</td>
+        <td>The message list dropped the field that threads a reply, and the list of everyone on the message</td>
+        <td><span class="pill stop">every reply arrived as a new conversation</span><span class="sub">Reply-all also had nobody to reply to</span></td>
+      </tr>
+      <tr>
+        <td>Instagram</td>
+        <td>Messages were private to whoever pressed Sync</td>
+        <td><span class="pill stop">the second person to sync got an error</span><span class="sub">DMs arrive at the business account; the syncer is incidental</span></td>
+      </tr>
+      <tr>
+        <td>Header</td>
+        <td>Notifications and search were clipped by a scrolling row</td>
+        <td><span class="pill stop">two controls appeared dead</span></td>
+      </tr>
+      <tr>
+        <td>Time tracker</td>
+        <td>One failed upload ended screenshots for the shift</td>
+        <td><span class="pill stop">silent, with the screen still saying “capturing”</span></td>
+      </tr>
+      <tr>
+        <td>Time tracker</td>
+        <td>The screenshots-enabled setting was never read</td>
+        <td><span class="pill warn">a privacy switch that did nothing</span></td>
+      </tr>
+      <tr>
+        <td>EOD reports</td>
+        <td>Blockers were shown twice, stripped of the report that raised them</td>
+        <td><span class="pill warn">the copy without context was the one on top</span></td>
+      </tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <span class="eyebrow">What is still yours</span>
+  <h2>Four things that cannot be done from this side</h2>
+
+  <div class="tw"><table>
+    <thead><tr><th>Step</th><th>Why it needs you</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Deploy the changed server functions</b></td>
+        <td>They are written and checked; deploying is a dashboard action against your project</td>
+        <td><span class="pill warn">minutes</span></td>
+      </tr>
+      <tr>
+        <td><b>Register each provider app</b></td>
+        <td>Slack, Discord, Meta and LinkedIn each need MadeEA registered once, with one shared callback address</td>
+        <td><span class="pill warn">an hour, once</span></td>
+      </tr>
+      <tr>
+        <td><b>Meta App Review</b></td>
+        <td>Instagram and WhatsApp reach real customers only after Meta approves the business</td>
+        <td><span class="pill stop">days</span></td>
+      </tr>
+      <tr>
+        <td><b>One real clock-in</b></td>
+        <td>The screenshot path needs a shared screen and a genuine ten-minute wait to prove end to end</td>
+        <td><span class="pill warn">one shift</span></td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="note" style="margin-top:24px">
+    <p>
+      <strong>What has not been proven.</strong> None of the six providers has been exercised
+      against a live account from here: the database refuses cross-user access, the schedule
+      arithmetic is correct, and every file parses — but “Graph accepted the token” and “a
+      screenshot landed ten minutes later” are claims only a real connection can make. The first
+      Slack connect is the shortest way to prove the whole chain.
+    </p>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Verification</span>
+  <h2>What was actually run</h2>
+  <div class="checks">
+    <div class="check"><span class="tick">✓</span><div>
+      <b>Type check and build</b><span class="d">Clean on every commit</span></div></div>
+    <div class="check"><span class="tick">✓</span><div>
+      <b>58 database migrations</b><span class="d">Applied in order against a real Postgres, not a mock</span></div></div>
+    <div class="check"><span class="tick">✓</span><div>
+      <b>12 isolation checks</b><span class="d">One person's tokens against another's, and one workspace against another</span></div></div>
+    <div class="check"><span class="tick">✓</span><div>
+      <b>35 server functions parse</b><span class="d">New check: nothing else validated them before a deploy</span></div></div>
+    <div class="check"><span class="tick">✓</span><div>
+      <b>Capture schedule</b><span class="d">20,000 draws, mean and bounds</span></div></div>
+    <div class="check"><span class="tick">✓</span><div>
+      <b>Lint</b><span class="d">No new findings</span></div></div>
+  </div>
+</section>
+
+<footer>
+  <span>MadeEA Executive OS · 24 &amp; 25 August</span>
+  <span>Supabase · Deno Edge Functions · React · Google, Microsoft, Slack, Discord, Meta</span>
+  <span>Measured against the code, not estimated</span>
+</footer>
+
+</div>
+
+</body>
+</html>
